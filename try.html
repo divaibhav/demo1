@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="counter"></p>
+    <script>
+    // 1. Initialize the count variable
+    let count = 0;
+    const display = document.getElementById('counter');
+    
+
+    // 2. Set the interval (1000ms = 1 second)
+    const timer = setInterval(function() {
+        // Increment the value
+        count++;
+        
+        // Update the text content of the paragraph
+        display.textContent = count;
+        
+        // Optional: Stop the counter after 10 seconds
+        if (count >= 10) {
+            clearInterval(timer);
+            display.textContent += " (Finished!)";
+        }
+    }, 1000);
+</script>
+</body>
+</html>

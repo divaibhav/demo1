@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Hierarchy Visualization</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; }
+        .tree-node {
+            border: 2px solid #333;
+            margin: 10px 0;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+        }
+        .html-tag { border-color: #e34c26; } /* Orange */
+        .head-tag { border-color: #264de4; margin-left: 20px; } /* Blue */
+        .body-tag { border-color: #ffd700; margin-left: 20px; } /* Yellow */
+        .child-tag { border-color: #4caf50; margin-left: 40px; } /* Green */
+        
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #555; }
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Hierarchy Map</h1>
+    <p>Each box represents an element. If a box is <strong>inside</strong> another, it is a child.</p>
+
+    <div class="tree-node html-tag">
+        <label>ROOT: &lt;html&gt;</label>
+        
+        <div class="tree-node head-tag">
+            <label>PARENT: &lt;head&gt; (Contains metadata)</label>
+            <div class="tree-node child-tag">CHILD: &lt;title&gt;</div>
+            <div class="tree-node child-tag">CHILD: &lt;style&gt;</div>
+        </div>
+
+        <div class="tree-node body-tag">
+            <label>PARENT: &lt;body&gt; (Visible content)</label>
+            
+            <div class="tree-node child-tag">
+                <label>CHILD: &lt;header&gt;</label>
+                <div class="tree-node child-tag" style="margin-left: 20px;">GRANDCHILD: &lt;nav&gt;</div>
+            </div>
+
+            <div class="tree-node child-tag">
+                <label>CHILD: &lt;main&gt;</label>
+                <div class="tree-node child-tag" style="margin-left: 20px;">GRANDCHILD: &lt;section&gt;</div>
+                <div class="tree-node child-tag" style="margin-left: 20px;">GRANDCHILD: &lt;article&gt;</div>
+            </div>
+
+            <div class="tree-node child-tag">CHILD: &lt;footer&gt;</div>
+        </div>
+    </div>
+
+</body>
+</html>
